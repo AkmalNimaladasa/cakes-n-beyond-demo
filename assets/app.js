@@ -25,8 +25,9 @@ if (form) {
   date.min = today;
   const params = new URLSearchParams(location.search);
   const item = params.get('item');
-  if ([...form.elements.item.options].some(o => o.value===item)) form.elements.item.value = item;
+  if ([...form.elements.namedItem('item').options].some(o => o.value===item)) form.elements.namedItem('item').value = item;
   const ready = document.querySelector('#ready');
+  form.hidden = false;
   form.addEventListener('input', () => {ready.hidden=true;});
   form.addEventListener('submit', e => {
     e.preventDefault();
