@@ -46,7 +46,7 @@ def ticker():
 film_path=out/'assets'/'atelier-film.mp4'
 hero_film='<video class="reference-film" muted playsinline loop preload="none" data-source="assets/atelier-film.mp4" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>' if film_path.is_file() else ''
 home=f'''<section class="hero reference-hero" aria-labelledby="editorial-title">
- <img class="reference-hero-photo" src="assets/wedding-cake.webp" alt="" width="942" height="1012" fetchpriority="high">{hero_film}
+ <img class="reference-hero-photo" src="assets/wedding-cake.webp" srcset="assets/wedding-cake.webp 942w, assets/wedding-cake-hero-1920.webp 1920w" sizes="100vw" alt="" width="942" height="1012" fetchpriority="high">{hero_film}
  <div class="hero-inner"><div class="ey">HANDMADE FOR OCCASIONS · COLOMBO</div><h1 id="editorial-title">Small sweets.<br><em>Big moments.</em></h1><p>Wedding favors, custom cakes and dessert tables,<br class="hero-break"> made for the days you’ll remember.</p><div class="row">{button('Plan an order','order.html')}{button('See the collection','#portfolio','btn ghost')}</div></div>
  </section>
  <div class="reference-proof" aria-label="What we make"><span>Wedding favors</span><span>Custom cakes</span><span>Donut bouquets</span><span>Orders on WhatsApp</span></div>
