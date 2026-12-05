@@ -35,7 +35,18 @@ def grid(items,klass=''):
  return '<div class="postgrid '+klass+'">'+''.join(photo(p,i) for i,p in enumerate(items))+'</div>'
 cta='''<section class="cta"><div class="ey">LET’S PLAN THE SWEET PART</div><h2>What are you celebrating?</h2><p>Tell the bakery your date, quantity and what you have in mind.</p>'''+button('Start a WhatsApp inquiry','order.html')+'</section>'
 art='''<div class="theatre" aria-hidden="true" data-theatre><div class="halo"></div><div class="orbit"></div><div class="stage"><div class="plinth"></div><div class="tier bottom"></div><div class="tier middle"></div><div class="tier top"></div><div class="flower f1">✿</div><div class="flower f2">✿</div><div class="flower f3">✿</div><div class="flower f4">✿</div><div class="spark s1">✧</div><div class="spark s2">✧</div><div class="spark s3">✦</div></div><span class="artcopy">A LITTLE SWEET THEATRE <b>✦</b> COLOMBO</span></div>'''
-home=f'''<section class="hero"><div class="hero-inner"><div class="ey">COLOMBO · WEDDING FAVORS · CUSTOM CAKES</div><h1>Small sweets.<br><em>Big moments.</em></h1><p>From the first favor on the table to the last slice of cake. Custom sweets for the days you’ll remember.</p><div class="row">{button('Plan an order','order.html')}{button('Explore the portfolio','#portfolio','btn ghost')}</div></div>{art}</section><div class="ribbon"><span>Wedding favors</span><b>✦</b><span>Custom cakes</span><b>✦</b><span>Donut bouquets</span><b>✦</b><span>Dessert tables</span></div>
+def homepage_film():
+ # Do not ship a placeholder, third-party embed, or expiring stream URL.
+ if not all((out/'assets'/name).is_file() for name in ('atelier-film.mp4','atelier-film.webp')):
+  return ''
+ return '''<section class="atelier-film" aria-labelledby="film-heading" id="film">
+ <figure class="film-screen" data-atelier-film>
+ <img src="assets/atelier-film.webp" alt="A still from the Cakes n Beyond studio film" loading="lazy" decoding="async">
+ <video muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture disableremoteplayback data-src="assets/atelier-film.mp4"></video>
+ </figure><div class="film-caption wrap"><div><div class="ey">CAKES N BEYOND · COLOMBO</div><h2 id="film-heading">A little <em>sweeter.</em></h2></div><button class="film-motion" type="button" aria-pressed="false" hidden>Still image only</button></div>
+ </section>'''
+
+home=f'''<section class="hero"><div class="hero-inner"><div class="ey">COLOMBO · WEDDING FAVORS · CUSTOM CAKES</div><h1>Small sweets.<br><em>Big moments.</em></h1><p>From the first favor on the table to the last slice of cake. Custom sweets for the days you’ll remember.</p><div class="row">{button('Plan an order','order.html')}{button('Explore the portfolio','#portfolio','btn ghost')}</div></div>{art}</section><div class="ribbon"><span>Wedding favors</span><b>✦</b><span>Custom cakes</span><b>✦</b><span>Donut bouquets</span><b>✦</b><span>Dessert tables</span></div>{homepage_film()}
 <section class="split wrap">{photo(posts[0],0)}<div class="splitcopy"><div class="ey">THE FIRST LOOK</div><h2>Something sweet<br><em>at every seat.</em></h2><p>Individually boxed mini cakes, sweet bites and dessert tables designed around the occasion. Begin with the date, the guest count and a palette you love.</p>{button('Explore wedding favors','weddings.html')}</div></section>
 <section class="collection wrap" id="portfolio"><header class="section-head"><div class="ey">THE ATELIER PORTFOLIO</div><h2>Look a little <em>closer.</em></h2><p>Real work, straight from Cakes n Beyond’s Instagram.</p></header>{grid(posts[1:])}</section>{cta}'''
 page('index.html','Wedding favors and custom cakes in Colombo',home)
