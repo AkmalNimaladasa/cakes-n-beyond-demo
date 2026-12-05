@@ -1,12 +1,12 @@
 'use strict';
 const theatre = document.querySelector('[data-theatre]');
 if (theatre && matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
-  theatre.addEventListener('pointermove', e => {
+  theatre.closest('.hero').addEventListener('pointermove', e => {
     const r = theatre.getBoundingClientRect();
     theatre.style.setProperty('--rx', ((.5 -(e.clientY-r.top)/r.height)*22)+'deg');
     theatre.style.setProperty('--ry', (((e.clientX-r.left)/r.width-.5)*29)+'deg');
   });
-  theatre.addEventListener('pointerleave', () => {
+  theatre.closest('.hero').addEventListener('pointerleave', () => {
     theatre.style.setProperty('--rx', '0deg'); theatre.style.setProperty('--ry', '0deg');
   });
 }
