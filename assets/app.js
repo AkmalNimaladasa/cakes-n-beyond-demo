@@ -48,3 +48,44 @@ if (form) {
     document.querySelector('#preview-heading').focus();
   });
 }
+
+const film = document.querySelector('[data-atelier-film]');
+if (film) {
+  const video = film.querySelector('video');
+  const switcher = document.querySelector('.film-motion');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let still = preference.matches || Boolean(navigator.connection?.saveData);
+  let failed = false;
+  let running = false;
+  switcher.hidden = false;
+  function syncFilm() {
+    switcher.setAttribute('aria-pressed', String(still));
+    if (!visible || still || failed || document.hidden) {
+      video.pause();
+      film.removeAttribute('data-playing');
+      return;
+    }
+    if (!video.getAttribute('src')) {
+      video.src = video.dataset.src;
+      video.muted = true;
+    }
+    if (!running && video.paused) {
+      running = true;
+      video.play().catch(() => {}).finally(() => {running = false;});
+    }
+  }
+  video.addEventListener('playing', () => {
+    if (visible && !still && !failed && !document.hidden) film.setAttribute('data-playing','');
+    else syncFilm();
+  });
+  video.addEventListener('error', () => {failed = true; switcher.hidden = true; syncFilm();});
+  switcher.addEventListener('click', () => {still = !still; syncFilm();});
+  preference.addEventListener('change', e => {still = e.matches; syncFilm();});
+  document.addEventListener('visibilitychange', syncFilm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {visible = entry.isIntersecting;syncFilm();},{threshold:.15}).observe(film);
+  } else {
+    visible = true; syncFilm();
+  }
+}

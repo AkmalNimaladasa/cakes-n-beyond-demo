@@ -10,3 +10,15 @@
 @media(max-width:620px){body{padding-bottom:calc(3.3rem + env(safe-area-inset-bottom))}.topline{font-size:.58rem}.mast{padding:.92rem .7rem;gap:1rem .3rem}.mast nav{gap:.65rem 1rem}.mast nav a{font-size:.63rem}.mast .logo span{font-size:1.65rem}.header-cta{font-size:.64rem;padding:.42rem .55rem}.hero{grid-template-columns:1fr;background:linear-gradient(#f8f1e4 48%,#c3d9cb 92%)}.hero-inner{padding:3.1rem .86rem .35rem}.hero h1{font-size:clamp(3.65rem,14vw,5.5rem);margin:.8rem 0 1rem}.hero p{max-width:25rem}.row{margin-top:1rem}.theatre{min-height:318px}.stage{scale:.76;translate:0 -12px}.orbit{inset:12% 15%}.ribbon{justify-content:center;column-gap:.6rem}.artcopy{bottom:.7rem}.split{grid-template-columns:1fr;padding-block:2.9rem;gap:1.6rem}.splitcopy{grid-row:1;text-align:center}.split p{margin-inline:auto}.postgrid,.choices,.order-wrap{grid-template-columns:1fr}.photo{max-width:445px;width:100%;justify-self:center}.post{aspect-ratio:.91}.section-head{margin-bottom:1.55rem}.pagehead{padding-block:3rem}.foot{grid-template-columns:1fr 1fr;gap:1.3rem}.foot>div:first-child{grid-column:1/-1}.mobile-order{display:block;position:fixed;bottom:0;left:0;right:0;z-index:3;text-align:center;color:#fff7e8;background:#173b34;font-weight:800;text-decoration:none;padding:.85rem .5rem calc(.85rem + env(safe-area-inset-bottom));box-shadow:0 -4px 14px #162b2540}}
 @media(max-width:375px){.fields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Editorial, edge-to-edge film; the poster is always available without JS. */
+.atelier-film{background:#173b34;color:#fff4dc;padding-bottom:clamp(1.5rem,3vw,2.65rem)}
+.film-screen{position:relative;width:100%;height:clamp(440px,58vw,810px);background:#173b34;overflow:hidden;isolation:isolate}
+.film-screen :is(img,video){width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:cover;object-position:50% 48%}
+.film-screen video{pointer-events:none;opacity:0}
+.film-screen[data-playing] video{opacity:1}
+.film-caption{display:flex;justify-content:space-between;align-items:end;gap:1rem;padding-top:1.15rem}
+.film-caption h2{font-size:clamp(3rem,6vw,6.7rem);margin-top:.38rem;letter-spacing:-.045em}
+.film-caption h2 em{color:#cee3d1}
+.film-motion{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:.26em;font-size:.8rem;font-weight:800;padding:.35rem 0;flex:none;cursor:pointer}
+@media(max-width:620px){.film-screen{height:clamp(390px,119vw,660px)}}
